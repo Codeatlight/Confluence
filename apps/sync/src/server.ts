@@ -144,7 +144,12 @@ export function createSyncServer({
         // The socket is accepted first and closed with a code the app understands, because a
         // refused upgrade reaches the browser only as a nameless error.
         const userId = ticket ? tickets.verify(ticket, boardId) : null;
-        if (!userId) return ws.close(CLOSE_NEEDS_TICKET, 'Sign in to sync this board');
+        if (!userId) {
+          // Let reverse proxies finish the 101 upgrade before sending the close frame.
+          await new Promise((r) => setTimeout(r, 50));
+          if (ws.readyState === ws.OPEN) ws.close(CLOSE_NEEDS_TICKET, 'Sign in to sync this board');
+          return;
+        }
         // What they may do, decided now and kept up to date by the API while they stay.
         const role = await accounts.access(boardId, userId);
         if (!role) return ws.close(CLOSE_NO_ACCESS, 'You do not have access to this board');
