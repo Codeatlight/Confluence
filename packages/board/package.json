@@ -1,0 +1,17 @@
+{
+  "name": "@confluence/board",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The shared board model: a Yjs document used by the web app and the sync server",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fractional-indexing": "^4.0.0",
+    "yjs": "13.6.33"
+  }
+}

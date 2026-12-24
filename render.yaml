@@ -1,0 +1,33 @@
+# Render Blueprint for the sync server (WebSockets + the JSON API). Render > New > Blueprint,
+# pick this repository, and fill in the two values it asks for. See "Deploying" in README.md.
+#
+# The free plan sleeps after about 15 minutes without traffic and takes 30 to 60 seconds to
+# wake. The app opens from the device meanwhile and shows "Reconnecting" until it is up.
+services:
+  - type: web
+    name: confluence-sync
+    runtime: node
+    plan: free
+    # Closest to India; pick the Neon region next to it (AWS Singapore).
+    region: singapore
+    # Dev dependencies too: the server runs its TypeScript through tsx, and NODE_ENV=production
+    # would otherwise make npm skip them.
+    buildCommand: npm ci --include=dev
+    startCommand: npm run start --workspace @confluence/sync
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Neon's pooled connection string, ending in ?sslmode=require.
+      - key: DATABASE_URL
+        sync: false
+      # The web app's address, e.g. https://confluence-yourname.vercel.app (no trailing slash).
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Signs WebSocket tickets; Render makes a random one.
+      - key: AUTH_SECRET
+        generateValue: true
+      # Requests arrive through Render's proxy (and the API through Vercel's), so the client's
+      # address is the first X-Forwarded-For entry. Used only for sign-in rate limits.
+      - key: TRUST_PROXY
+        value: "1"

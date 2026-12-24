@@ -1,0 +1,35 @@
+{
+  "name": "@confluence/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Confluence web app (Next.js)",
+  "scripts": {
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@confluence/board": "0.1.0",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-collaboration": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "@tiptap/y-tiptap": "^3.3.1",
+    "lib0": "^0.2.120",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "y-indexeddb": "^9.0.12",
+    "y-protocols": "^1.0.7",
+    "y-websocket": "^3.1.0",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  }
+}

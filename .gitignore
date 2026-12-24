@@ -1,0 +1,21 @@
+node_modules/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local PostgreSQL data from the dev script
+.local/
+
+.env
+.env.*
+!.env.example
+
+# Design tool working files (screenshots, direction sheet)
+.taste-skill/
+
+# End-to-end test build and reports
+.next-e2e/
+test-results/
+playwright-report/
