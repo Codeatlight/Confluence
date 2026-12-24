@@ -85,9 +85,19 @@ export function SystemCheck() {
       });
 
     const ws = new WebSocket(`${SYNC_URL.replace(/^http/, 'ws')}/sync/${CHECK_BOARD}`);
-    // A board opens only with a ticket, and this check has none. Being turned away for exactly
-    // that means the server took a socket from this site and answered over it.
+    // A board opens only with a ticket, and this check has none. Being turned away with 4401
+    // (or completing the 101 upgrade when a reverse proxy holds custom close frames) proves the
+    // server accepted a WebSocket from this origin.
+    let openTimer: ReturnType<typeof setTimeout> | undefined;
+    ws.onopen = () => {
+      openTimer = setTimeout(() => {
+        ws.onclose = null;
+        ws.close(1000);
+        setSocket({ label: 'Live connection', state: 'ok', detail: 'The sync server answers over WebSocket' });
+      }, 1500);
+    };
     ws.onclose = (event) => {
+      clearTimeout(openTimer);
       if (event.code === CLOSE_NEEDS_TICKET) {
         setSocket({ label: 'Live connection', state: 'ok', detail: 'The sync server answers over WebSocket' });
         return;
@@ -97,6 +107,7 @@ export function SystemCheck() {
     };
 
     return () => {
+      clearTimeout(openTimer);
       controller.abort();
       // Closing a socket that is still connecting logs a browser warning; close it once open.
       if (ws.readyState === WebSocket.CONNECTING) ws.onopen = () => ws.close();
