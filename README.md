@@ -1,8 +1,12 @@
 # Confluence
 
+**Live app:** https://confluence-two-eta.vercel.app (sample board: https://confluence-two-eta.vercel.app/demo, system check: https://confluence-two-eta.vercel.app/status)
+
+> The web app opens straight away on Vercel (and offline from the device), while the sync server runs on Render's free tier (`https://confluence-sync-77pg.onrender.com`), so syncing after a quiet spell can take 30 to 60 seconds while it wakes up.
+
 A shared planning board that keeps working offline. Several people edit the same board at once and see each other's cursors live. Anyone can lose their connection, keep editing, and have their changes merge with everyone else's when they come back, with nothing lost and no "which version wins?" prompt.
 
-> Status: steps 1 to 8 of 9 are done, and step 9's load test, CI workflow and deploy configuration are ready; putting it online (below, under Deploying) is the last part. Boards sync live between devices through the sync server and are stored in PostgreSQL. The app installs like a native one and opens with no network; each device keeps its own copy, counts the changes the server hasn't confirmed yet, and sends them when it reconnects. Accounts are the app's own (email and password, no third-party login): boards belong to the person who made them, who shares them with invite links that let people edit or only view, and the sync server enforces those rights on every connection. Boards still work on a device without an account. Everyone on a board sees who else is there, their pointers, and which card each person has open or is moving. Cards hold a description that people write together as they type, with each other's carets in view, and a checklist. The board keeps its own history: anyone on it can walk back through saved versions and see the whole board as it was, and editors can take everyone back to one, a step that can itself be undone. On the board: columns, cards, labels, people, due dates, drag and drop, undo, light and dark themes, and a "two copies" mode that edits two offline copies and merges them.
+> Status: all 9 steps are done, and the app is live on Vercel, Render and Neon. Boards sync live between devices through the sync server and are stored in PostgreSQL. The app installs like a native one and opens with no network; each device keeps its own copy, counts the changes the server hasn't confirmed yet, and sends them when it reconnects. Accounts are the app's own (email and password, no third-party login): boards belong to the person who made them, who shares them with invite links that let people edit or only view, and the sync server enforces those rights on every connection. Boards still work on a device without an account. Everyone on a board sees who else is there, their pointers, and which card each person has open or is moving. Cards hold a description that people write together as they type, with each other's carets in view, and a checklist. The board keeps its own history: anyone on it can walk back through saved versions and see the whole board as it was, and editors can take everyone back to one, a step that can itself be undone. On the board: columns, cards, labels, people, due dates, drag and drop, undo, light and dark themes, and a "two copies" mode that edits two offline copies and merges them.
 
 ## What makes it different
 
@@ -38,7 +42,7 @@ All free and open source. No paid services or API keys are needed, to build or t
 6. **Presence.** Live cursors, who's on the board, who's editing which card. Done.
 7. **Card details.** Descriptions edited together in real time, checklists, due dates, labels. Done.
 8. **Version history.** Snapshots, a timeline to scroll through, restore. Done.
-9. **Load test and hosting.** Many simulated users on one board to measure sync delay, a CI workflow, and free hosting on Vercel + Render + Neon. Load test, CI and deploy config done; going live is next.
+9. **Load test and hosting.** Many simulated users on one board to measure sync delay, a CI workflow, and free hosting on Vercel + Render + Neon. Done: live at https://confluence-two-eta.vercel.app with the sync server on Render (`https://confluence-sync-77pg.onrender.com`) and Neon PostgreSQL.
 
 ## Project layout
 
